@@ -1,67 +1,480 @@
+/* Giao diện quản trị TechZone – Mục 4.1 */
+:root {
+  --brand: #c62828;
+  --brand-dark: #a91f24;
+  --text: #1f2933;
+  --muted: #5b6670;
+  --line: #e3e7eb;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --green-bg: #d6f5e0;
+  --green-text: #11663a;
+  --gray-bg: #e6e8eb;
+  --gray-text: #4a5560;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
-header,
-main {
-  padding: 16px;
+/* ---------- Header ---------- */
+.app-header {
+  background: var(--brand);
+  color: #fff;
+  padding: 14px 20px;
 }
 
-header {
-  background: #eee;
-  font-weight: bold;
+.app-header__brand {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
-table {
+/* ---------- Khung trang ---------- */
+.main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 22px 20px 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  color: #3b4650;
+}
+
+/* ---------- Nút ---------- */
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.btn-ghost {
+  border-color: #cfd6dd;
+  color: #3b4650;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: #f2f4f6;
+}
+
+.btn-danger {
+  border-color: #f0b4b4;
+  color: #c62828;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #fdecec;
+}
+
+/* ---------- Thanh tìm kiếm / lọc ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toolbar__search {
+  flex: 1 1 260px;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid #cfd6dd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+.toolbar__select {
+  flex: 0 1 190px;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 10px;
+  border: 1px solid #cfd6dd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+.toolbar__search:focus,
+.toolbar__select:focus,
+.form-field input:focus,
+.form-field select:focus {
+  outline: 2px solid rgba(198, 40, 40, 0.35);
+  outline-offset: 1px;
+}
+
+/* ---------- Bảng sản phẩm ---------- */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.product-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 16px;
 }
 
-th,
-td {
-  border: 1px solid #ccc;
-  padding: 8px;
+.product-table th {
   text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #fbfcfd;
 }
 
-.active {
-  background: lightgreen;
+.product-table td {
+  padding: 13px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid #eef1f4;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
 }
 
-.inactive {
-  background: lightgray;
+.product-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.product-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--gray-bg);
+  color: var(--gray-text);
+}
+
+.badge.active {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.badge.inactive {
+  background: var(--gray-bg);
+  color: var(--gray-text);
 }
 
 .out-of-stock {
-  color: red;
+  color: #d32f2f;
+  font-weight: 600;
 }
 
+.row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row-actions .btn {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+/* ---------- Trạng thái tải / lỗi / rỗng ---------- */
+.state {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.error-message {
+  margin: 0;
+  background: #fdecec;
+  border: 1px solid #f3c2c2;
+  border-radius: 10px;
+  padding: 16px;
+  color: #a51f1f;
+}
+
+.error-message p {
+  margin: 0 0 12px;
+}
+
+/* ---------- Phân trang ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.pagination__current {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ---------- Form sản phẩm ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.product-form {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form-field input,
+.form-field select {
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid #cfd6dd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  min-width: 0;
+  width: 100%;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 13px;
+  color: #c62828;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Hộp xác nhận ---------- */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 32, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 40;
+}
+
+.dialog {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 16px 40px rgba(16, 24, 32, 0.25);
+}
+
+.dialog__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.dialog__message {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #1f2933;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(16, 24, 32, 0.28);
+  z-index: 50;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+/* ---------- Điện thoại: mỗi sản phẩm là một thẻ ---------- */
 @media (max-width: 767px) {
-  thead {
-    display: none;
+  .app-header {
+    padding: 12px 14px;
   }
 
-  table,
-  tbody,
-  tr,
-  td {
+  .main {
+    padding: 16px 12px 40px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .page-header {
+    margin-bottom: 12px;
+  }
+
+  .page-header .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+
+  .toolbar__search,
+  .toolbar__select {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .table-wrap {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
     display: block;
     width: 100%;
   }
 
-  tr {
-    border: 1px solid #ccc;
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table tbody tr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
     margin-bottom: 12px;
+    padding: 4px 0;
+    overflow: hidden;
   }
 
-  td {
-    overflow-wrap: anywhere;
+  .product-table tbody tr:hover {
+    background: var(--surface);
   }
 
+  .product-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 0;
+    padding: 8px 14px;
+    text-align: right;
+    min-width: 0;
+  }
+
+  .product-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .product-table td > * {
+    min-width: 0;
+  }
+
+  .row-actions {
+    justify-content: flex-end;
+  }
+
+  .card {
+    padding: 16px 14px;
+  }
+
+  .product-form {
+    max-width: none;
+  }
 }
